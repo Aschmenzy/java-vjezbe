@@ -24,7 +24,7 @@ public class BinarnoStablo<T extends Comparable<T>>{
     }
 
     public boolean sadrzi(T vrijednost) {
-        Cvor<T> trenutni = korijen;
+        Cvor<T> trenutni = korjen;
         while (trenutni != null) {
             int rez = vrijednost.compareTo(trenutni.vrijednost);
             if (rez == 0) {

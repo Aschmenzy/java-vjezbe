@@ -15,8 +15,11 @@ public class Clanarina implements Placanje{
      */
 
     public Clanarina(String imeClana, double mjesecniIznos, int brojMIjeseci) throws NeispravanIznosException{
-        if(brojMIjeseci < 1 || mjesecniIznos <= 0){
-            throw new NeispravanIznosException("Broj mora biti pozitivan");
+        if(mjesecniIznos <= 0){
+            throw new NeispravanIznosException("Mjesecni iznos mora biti veci od 0", mjesecniIznos);
+        }
+        if(brojMIjeseci < 1){
+            throw new NeispravanIznosException("Broj mjeseci mora biti najmanje 1", brojMIjeseci);
         }
 
         this.imeClana = imeClana;
@@ -38,6 +41,6 @@ public class Clanarina implements Placanje{
     }
 
     public int getBrojMjeseci() {
-        return brojMjeseci;
+        return brojMIjeseci;
     }
 }

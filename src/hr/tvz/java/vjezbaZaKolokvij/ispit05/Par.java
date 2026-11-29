@@ -43,4 +43,3 @@ public class Par<K,V> {
         return max;
     }
 }
-̧

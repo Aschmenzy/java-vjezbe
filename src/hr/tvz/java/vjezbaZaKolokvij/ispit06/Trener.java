@@ -1,6 +1,5 @@
 package hr.tvz.java.vjezbaZaKolokvij.ispit06;
 
-import hr.tvz.java.vjezbaZaKolokvij.ispit02.NeispravanIznosException;
 
 public class Trener extends Osoba{
     private String licenca;
@@ -17,7 +16,7 @@ public class Trener extends Osoba{
     }
 
    public void setGodineIskustva(int godineIskustva){
-        if(godineIskustva < 0) throw new NeispravanIznosException("Godine ne smiju biti negativne");
+        if(godineIskustva < 0) throw new NeispravniPodatakException("Godine ne smiju biti negativne");
         this.godineIskustva = godineIskustva;
     }
 

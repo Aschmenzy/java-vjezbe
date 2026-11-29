@@ -1,11 +1,10 @@
 package hr.tvz.java.vjezbaZaKolokvij.ispit08;
 
-import javax.sound.sampled.Port;
 
 public class Artikl implements Proizvod, Comparable<Artikl> {
     private String sifra;
     private double cijena;
-    private int kolicina:
+    private int kolicina;
 
     public Artikl(String sifra, double cijena, int kolicina){
         this.sifra = sifra;

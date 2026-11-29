@@ -4,4 +4,4 @@ public class ArtiklNijePronadenException extends Exception {
     public ArtiklNijePronadenException(String poruka) {
         super(poruka);
     }
-}„
+}
