@@ -8,6 +8,8 @@
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan02" />
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan02/nogomet" />
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan03" />
+      <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/vjezbaZaKolokvij" />
+      <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan05" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
