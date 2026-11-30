@@ -8,10 +8,6 @@ public class Stadion extends Gradjevina {
     private Integer godinaIzgradnje;
     private Boolean natkriven;
 
-    public Stadion(Adresa adresa, String naziv) {
-        super(adresa, naziv);
-    }
-
     public Stadion(Adresa adresa, String naziv, Integer kapacitet, Integer godinaIzgradnje, Boolean natkriven) {
         super(adresa, naziv);
         this.kapacitet = kapacitet;

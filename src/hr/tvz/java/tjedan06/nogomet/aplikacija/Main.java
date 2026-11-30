@@ -8,11 +8,8 @@ import hr.tvz.java.tjedan06.nogomet.klase.*;
 import hr.tvz.java.tjedan06.nogomet.pomocne.ExceptionHandler;
 import hr.tvz.java.tjedan06.nogomet.zapisi.Adresa;
 
-import javax.crypto.AEADBadTagException;
 import java.time.Year;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     private static final int TRENUTNA_GODINA = Year.now().getValue();
@@ -25,12 +22,20 @@ public class Main {
             ExceptionHandler handler = new ExceptionHandler(sc);
 
             int brojKlubova = handler.unesiCijeliBroj("Koliko klubova želite unijeti: ", 1, BEZ_GORNJE_GRANICE);
-            NogometniKlub[] klubovi = new NogometniKlub[brojKlubova];
+            Map<String, NogometniKlub> kluboviPoNazivu = new HashMap<>();
 
             for (int i = 0; i < brojKlubova; i++) {
                 System.out.println("\n===== UNOS KLUBA " + (i + 1) + " =====");
 
                 String naziv = handler.unesiObavezanTekst("Naziv kluba: ");
+                String kljuc = normalizirajNaziv(naziv);
+
+                while(kluboviPoNazivu.containsKey(kljuc)){
+                    System.out.println("Klub s nazivom '" + naziv + "' već postoji. Unesite drugi naziv.");
+                    naziv = handler.unesiObavezanTekst("Naziv kluba: ");
+                    kljuc = normalizirajNaziv(naziv);
+                }
+
                 String grad = handler.unesiObavezanTekst("Grad: ");
                 int godinaOsnivanja = handler.unesiCijeliBroj("Godina osnivanja: ", 1, TRENUTNA_GODINA);
                 System.out.println();
@@ -43,20 +48,22 @@ public class Main {
 
                 List<Gradjevina> gradjevine = unesiViseGradjevina(handler);
 
-                klubovi[i] = new NogometniKlub(naziv, grad, godinaOsnivanja, gradjevine, trener, igraci, navijaci);
+                NogometniKlub klub = new NogometniKlub(naziv, grad, godinaOsnivanja, gradjevine, trener, igraci, navijaci);
+                kluboviPoNazivu.put(kljuc,klub);
             }
 
             int odabir;
             do {
                 System.out.println("\n===== NOGOMETNI KLUBOVI =====");
                 System.out.println("1 - Pretraži klub");
+                System.out.println("2 - Ispiši gradove klubova");
                 System.out.println("0 - Završi program");
-                odabir = handler.unesiOdabir("Odabir: ", 0, 1);
+                odabir = handler.unesiOdabir("Odabir: ", 0, 2);
 
                 switch (odabir) {
                     case 1 -> {
                         try {
-                            NogometniKlub pronadeni = pronadiKlub(klubovi, handler.unesiObavezanTekst("Unesite naziv kluba: "));
+                            NogometniKlub pronadeni = pronadiKlub(kluboviPoNazivu,handler.unesiObavezanTekst("Unesite naziv kluba: "));
                             System.out.println(pronadeni.getOpis());
                             ispisiBrojElemenata(pronadeni.getNavijaci());
                             ispisiImenaOsoba(pronadeni.getNavijaci());
@@ -64,8 +71,11 @@ public class Main {
                             System.out.println(e.getMessage());
                         }
                     }
+                    case 2 -> {
+                        ispisiGradoveKlubova(kluboviPoNazivu);
+                    }
                     case 0 -> {
-                        // izlaz iz petlje rjesava uvjet while (odabir != 0)
+
                     }
                 }
             } while (odabir != 0);
@@ -79,13 +89,17 @@ public class Main {
     }
 
     //pomocne metode u mainu
-    private static NogometniKlub pronadiKlub(NogometniKlub[] klubovi, String naziv) throws KlubNijePronadenException {
-        for (NogometniKlub nk : klubovi) {
-            if (nk.getNaziv().equalsIgnoreCase(naziv)) {
-                return nk;
-            }
+    private static String normalizirajNaziv(String naziv){
+        return naziv.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static NogometniKlub pronadiKlub(Map<String,NogometniKlub> kluboviPoNazivu, String naziv) throws KlubNijePronadenException {
+        NogometniKlub klub = kluboviPoNazivu.get(normalizirajNaziv(naziv));
+
+        if (klub == null) {
+            throw new KlubNijePronadenException(naziv);
         }
-        throw new KlubNijePronadenException(naziv);
+        return klub;
     }
 
     private static Trener unesiTrenera(ExceptionHandler handler) {
@@ -195,6 +209,24 @@ public class Main {
         }
     }
 
+    private static void ispisiGradoveKlubova(Map<String, NogometniKlub> kluboviPoNazivu){
+        Set<String> gradoviKlubova = new HashSet<>();
+
+        for (NogometniKlub nk : kluboviPoNazivu.values()){
+            gradoviKlubova.add(nk.getGrad());
+        }
+
+        System.out.println("Gradovi klubova:");
+
+        if (gradoviKlubova.isEmpty()) {
+            System.out.println("Nema unesenih gradova.");
+            return;
+        }
+
+        for (String grad : gradoviKlubova) {
+            System.out.println(grad);
+        }
+    }
 }
 
 
