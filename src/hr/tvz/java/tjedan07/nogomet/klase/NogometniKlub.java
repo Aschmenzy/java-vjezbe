@@ -99,11 +99,10 @@ public class NogometniKlub implements Opisivo {
     }
 
     public int getUkupanBrojKreveta() {
-        int kreveta = 0;
-        for (Gradjevina g : gradjevine) {
-            if (g instanceof SportskiDom s) kreveta += s.getBrojKreveta();
-        }
-        return kreveta;
+        return gradjevine.stream()
+                .filter(g -> g instanceof SportskiDom)
+                .mapToInt(g -> ((SportskiDom) g).getBrojKreveta())
+                .sum();
     }
 
     public String getNaziv() {
