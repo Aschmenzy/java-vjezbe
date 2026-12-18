@@ -11,8 +11,18 @@
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/vjezbaZaKolokvij" />
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan05" />
       <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan06" />
+      <excludeFolder url="file://$MODULE_DIR$/src/hr/tvz/java/tjedan07" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module-library">
+      <library>
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/gson-2.15.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
   </component>
 </module>
